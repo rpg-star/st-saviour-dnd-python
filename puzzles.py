@@ -1,7 +1,7 @@
 import random
 import time
 
-def print_dramatic_text(text: str, delay=0.1):
+def print_dramatic_text(text: str, delay=0.04):
     for char in text:
         print(char, end='', flush=True)
         time.sleep(delay)
@@ -10,11 +10,22 @@ def print_dramatic_text(text: str, delay=0.1):
 def reveal_combo():
     pass
 
-def blackjack():
-    print_dramatic_text('i\'m so bored!! can you play cards with meee? ')
-    card_categories = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
+def card_game():
+    print_dramatic_text('little girl: i\'m so bored!! can you play cards with meee? ')
+    print_dramatic_text('i guess i can...')
+    print_dramatic_text('little girl: yayyyy!!! lemme teach you how to play!!')
+    print_dramatic_text('little girl: basically, the goal of the game is to get as close to 21 as possible without going over.')
+    print_dramatic_text('little girl: you get 2 cards that are both face up, and i get 1 card face up and 1 card face down.')
+    print_dramatic_text('little girl: the numbered cards are worth the value on the card, the royal cards are worth 10, and the ace is worth 11.')
+    print_dramatic_text('little girl: i\'ll give you 2 cards, and you can ask me for another card. if you think you can\'t get closer to 21 without going over, you can tell me to stop.')
+    print_dramatic_text('little girl: after you go, i\'ll flip my second card. if the total value of my cards is less than 17, i have to draw another card unitl the value of the cards add up to 17. ')
+    print_dramatic_text('little girl: if the value of my cards are greater than yours without exceeding 21, I win. If the value of your cards is greater than miine without exceeding 21, you win. If one of us has a card value of exactly 21, that person wins. if we have the same value, it\'s a draw')
+    print_dramatic_text('little girl: now that you know the rules, lets play!')
+
+
+    suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades']
     cards_list = ['Ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King']
-    deck = [(card, category) for category in card_categories for card in cards_list]
+    deck = [(card, suit) for suit in suits for card in cards_list]
     def card_value(card):
         if card[0] in ['Jack', 'Queen', 'King']:
             return 10
@@ -71,9 +82,6 @@ def blackjack():
     print("Final Cards - Player:", player_card, "Score:", player_score)
     print("Final Cards - Dealer:", dealer_card, "Score:", dealer_score)
     
-def maze():
-    pass
-
 def guess_number():
     win_or_lose = True
     is_wrong = True
@@ -84,18 +92,22 @@ def guess_number():
             temp = int(input('Guess: '))
             if temp > 0 and temp < 11:
                 guess = temp 
-                break  
+                break
             else:
                 print('The guess needs to be from 1 - 10!')
         if guess == num:
             win_or_lose = False
             print('You won! Here is one of the hints for the puzzle: ')
             break
-        else:
-            print('incorrect! try again.')
+        if guess > num:
+            print(f'The number I\'m thinking of is less than {guess}')
+        elif guess < num:
+            print(f'The number I\'m thinking of is greater than {guess}')
 
 def memory():
     pass
+
+    # to battle: player's words can deal damage (timed). if u dont write it correctly or write too slowly, you lose health (use the words we learned to win!)
 def correct_combination():
     # make it look like a lock or smth
     pass
