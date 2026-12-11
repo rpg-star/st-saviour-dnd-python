@@ -83,11 +83,19 @@ def card_game():
     print("Final Cards - Dealer:", dealer_card, "Score:", dealer_score)
     
 def guess_number():
+    print_dramatic_text('You enter the door, and it\'s dark again. The room is subtly lit by blue LED lights, and the smell of insence overwhelms you.')
+    print_dramatic_text('The lights brighten, and y ou can actually see the room. It seems to belong to a fortune teller, with beautiful tapestry draped over the walls. You also see kombucha bottles scattered across the floor.')
+    print_dramatic_text('In the center of the room, there is a wooden table with a blue orb. A man, dressed in argyle, sits at the table. He stares at you, and his face...')
+    print_dramatic_text('It\'s Mr. Mazey again!! But his face looks.. off. He has the expresion of someone who looked too far into the future, trapped by the bounnds of time. You feel bad for him, until you remember that he trapped you in this place.')
+    print_dramatic_text('He signals for you to sit at the table, and a chair materializes out of the air.')
+    print_dramatic_text('Mr Mazey: SISTERSSSSSSS!')
+    print_dramatic_text('Three witches, dressed in argyle robes, appear before you. Their faces are revealed, and they all look familiar... ')
+    print_dramatic_text('It\'s Ms. Donahue, Ms. Hurwitz, and Ms. Ulgen! They circle around you, and all four of them chant: Fair is foul, and foul is fair. Guess a number if you dare.')
     win_or_lose = True
     is_wrong = True
     num = random.randint(1, 10)
     while win_or_lose:
-        print_dramatic_text('I am thinking of a number between 1 - 10. Can you guess it?')
+        print('Hint: guess a number between 1 - 10.')
         while is_wrong:
             temp = int(input('Guess: '))
             if temp > 0 and temp < 11:
@@ -97,17 +105,15 @@ def guess_number():
                 print('The guess needs to be from 1 - 10!')
         if guess == num:
             win_or_lose = False
-            print('You won! Here is one of the hints for the puzzle: ')
+            print_dramatic_text('Fate has granted you a win. Hark! the word is (something ending with -in, 3 syllables)')
+            print_dramatic_text('A thick fog envelops the room, and you get a little dizzy. The scent of insense grows stronger, almost knocking you out. Your vision momentarily fades, but returns to normal.')
+            print_dramatic_text('The room is empty, and the smell of insense fades away. The orb displays the word "(insert the word)".')
+            print_dramatic_text('A door appears before you, inviting you to solve the next puzzle. As it opens, you hear loud chatter. You cross the door, and your eyes struggle to adjust to the brighter light.')
+            print_dramatic_text('You find yourself in a mall. People walk to your left and right, shoving you to get to their shopping. In the distance, you see a man that stands out from the crowd.')
+            print_dramatic_text('')
             break
         if guess > num:
             print(f'The number I\'m thinking of is less than {guess}')
         elif guess < num:
             print(f'The number I\'m thinking of is greater than {guess}')
 
-def memory():
-    pass
-
-    # to battle: player's words can deal damage (timed). if u dont write it correctly or write too slowly, you lose health (use the words we learned to win!)
-def correct_combination():
-    # make it look like a lock or smth
-    pass
