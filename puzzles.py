@@ -11,8 +11,9 @@ def reveal_combo():
     pass
 
 def card_game():
+    print_dramatic_text
     print_dramatic_text('little girl: i\'m so bored!! can you play cards with meee? ')
-    print_dramatic_text('i guess i can...')
+    print_dramatic_text('I guess I can...')
     print_dramatic_text('little girl: yayyyy!!! lemme teach you how to play!!')
     print_dramatic_text('little girl: basically, the goal of the game is to get as close to 21 as possible without going over.')
     print_dramatic_text('little girl: you get 2 cards that are both face up, and i get 1 card face up and 1 card face down.')
@@ -88,7 +89,7 @@ def guess_number():
     print_dramatic_text('In the center of the room, there is a wooden table with a blue orb. A man, dressed in argyle, sits at the table. He stares at you, and his face...')
     print_dramatic_text('It\'s Mr. Mazey again!! But his face looks.. off. He has the expresion of someone who looked too far into the future, trapped by the bounnds of time. You feel bad for him, until you remember that he trapped you in this place.')
     print_dramatic_text('He signals for you to sit at the table, and a chair materializes out of the air.')
-    print_dramatic_text('Mr Mazey: SISTERSSSSSSS!')
+    print_dramatic_text('Mr Mazey the Fortune Teller: SISTERSSSSSSS!')
     print_dramatic_text('Three witches, dressed in argyle robes, appear before you. Their faces are revealed, and they all look familiar... ')
     print_dramatic_text('It\'s Ms. Donahue, Ms. Hurwitz, and Ms. Ulgen! They circle around you, and all four of them chant: Fair is foul, and foul is fair. Guess a number if you dare.')
     win_or_lose = True
@@ -105,12 +106,10 @@ def guess_number():
                 print('The guess needs to be from 1 - 10!')
         if guess == num:
             win_or_lose = False
-            print_dramatic_text('Fate has granted you a win. Hark! the word is (something ending with -in, 3 syllables)')
+            print_dramatic_text('Fate has granted you a win. Hark! the word is "Boolean".')
             print_dramatic_text('A thick fog envelops the room, and you get a little dizzy. The scent of insense grows stronger, almost knocking you out. Your vision momentarily fades, but returns to normal.')
-            print_dramatic_text('The room is empty, and the smell of insense fades away. The orb displays the word "(insert the word)".')
+            print_dramatic_text('The room is empty, and the smell of insense fades away. The orb displays the word "Boolean".')
             print_dramatic_text('A door appears before you, inviting you to solve the next puzzle. As it opens, you hear loud chatter. You cross the door, and your eyes struggle to adjust to the brighter light.')
-            print_dramatic_text('You find yourself in a mall. People walk to your left and right, shoving you to get to their shopping. In the distance, you see a man that stands out from the crowd.')
-            print_dramatic_text('')
             break
         if guess > num:
             print(f'The number I\'m thinking of is less than {guess}')

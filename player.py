@@ -24,7 +24,7 @@ class Player:
         print_dramatic_text('you walk down the hallway, but you see a figure in the distance...')
         print('|||||||||| Battle time! ||||||||||')
 
-        words = ['word1', 'word2', 'word3', 'word4']
+        words = ['Boolean', 'word2', 'word3', 'word4']
         # word = words[self.current word]
         # self.current_word += 1
         # if self.current_word >= len(words):
