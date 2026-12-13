@@ -35,6 +35,8 @@ class Player:
             word = words[self.current_word]
             print('\nThe AI entity attacks!')
             self.take_damage(10)
+            if self.is_alive == False:
+                break
 
             print_dramatic_text('Now, it\'s your turn. The key to beating this monster is to use the words you collected from each room.\n')
             print_dramatic_text('Hint: The word is: ' + word + '. You can deal damage to the monster by typing it in 10 seconds or less. If you take too long, the monster deals damage to you!\n')
@@ -49,20 +51,18 @@ class Player:
             # if the player spent 10 seconds or less and typed the word correctly, the enemy loses a random amount of health. otherwise, the playeer takes a random amount of damage
             if time_total <= 10:
                 if typed == word:
-                    damage_points = random.randint(1 , 20)
+                    damage_points = random.randint(10 , 20)
                     enemy_health -= damage_points
                     print(f'the AI entity took {damage_points} points of damage!')
-            if enemy_health <= 0:
-                print('battle over!!')
-                break
-            else:
-                self.take_damage(random.randint(1 , 40))
+            if time_total > 10 or typed != word:
+                self.take_damage(random.randint(1 , 30))
                 if self.is_alive == False:
-                    break
-
-            if self.current_word < len(words):
+                    break   
+            if enemy_health <= 0:
+                print('\nbattle over!!\n')
+                break
+            if self.current_word < len(words) - 1:
                 self.current_word += 1
-
             else:
                 self.current_word = 0
 

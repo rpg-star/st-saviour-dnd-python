@@ -55,8 +55,9 @@ if __name__ == '__main__':
         if player_1.is_alive:
             print_dramatic_text('The AI entity has been defeated, and a screen pops up in front of you. It shows the code that trapped you in this loop. You find the part that makes the loop infinite: the "While True:" statement.\n')
             print('Hint: Type "False" to change it from true to false!\n')
-            
-            while type_false != 'False':
+
+            choice = True
+            while choice:
                 type_false = input('type: ')
 
                 if(type_false == 'False'):
@@ -64,9 +65,11 @@ if __name__ == '__main__':
                     print('\n||||| you have escaped!!! |||||\n')
                     print_dramatic_text('Your alarm rings, and you wake up. You are in the comfort of your home once again, finally outside of that loop.')
                     print('\n||||| Game End |||||\n')
+                    choice = False
                     break
                 else:
                     print('Seriously?')
+            break
         
     if player_1.is_alive == False:
         print_dramatic_text('You were unable to escape the loop. Every iteration, your brain loses power, and eventually, you become one of the chips used to power the AI entity.')
